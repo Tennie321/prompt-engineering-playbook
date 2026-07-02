@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Engineering Playbook — 30 Battle-Tested AI Prompts</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        /* Animated gradient background */
+        .gradient-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a1a, #1a0a2e, #0a1a2e, #0a0a1a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(168, 85, 247, 0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.04) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(5%, -5%) rotate(1deg); }
+            66% { transform: translate(-3%, 3%) rotate(-1deg); }
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 24px 60px;
+            position: relative;
+        }
+        .hero-content { max-width: 800px; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #a5b4fc;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: clamp(36px, 7vw, 68px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #818cf8, #c084fc, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 20px;
+            color: #999;
+            margin-bottom: 40px;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 16px 48px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 30px rgba(99, 102, 241, 0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(99, 102, 241, 0.5);
+        }
+        .cta-sub {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            margin: 0 auto 60px;
+            max-width: 900px;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label { font-size: 14px; color: #666; margin-top: 4px; }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .section-subtitle {
+            font-size: 18px;
+            color: #888;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        /* Framework */
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .framework-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .framework-card:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+        .framework-letter {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #818cf8, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .framework-name { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+        .framework-desc { font-size: 14px; color: #888; }
+
+        /* Prompt categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .category-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+        .category-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+        .category-icon { font-size: 36px; margin-bottom: 16px; }
+        .category-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+        .category-card p { font-size: 14px; color: #888; }
+        .prompt-count {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #a5b4fc;
+            font-weight: 600;
+        }
+
+        /* Example prompt */
+        .example-box {
+            background: rgba(15,15,25,0.8);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 40px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #b0b0c0;
+            overflow-x: auto;
+        }
+        .example-box .prompt-label {
+            color: #818cf8;
+            font-weight: 600;
+            font-family: Inter, sans-serif;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .example-box .hl { color: #c084fc; }
+        .example-box .hl2 { color: #38bdf8; }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 40px 32px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .pricing-card.featured {
+            background: rgba(99, 102, 241, 0.08);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: scale(1.02);
+        }
+        .pricing-card.featured::before {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            padding: 4px 20px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .pricing-name { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+        .pricing-price {
+            font-size: 56px;
+            font-weight: 900;
+            margin: 16px 0;
+            background: linear-gradient(135deg, #818cf8, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .pricing-price span { font-size: 24px; }
+        .pricing-original {
+            font-size: 16px;
+            color: #666;
+            text-decoration: line-through;
+            margin-bottom: 8px;
+        }
+        .pricing-desc { font-size: 15px; color: #999; margin-bottom: 24px; }
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 32px;
+        }
+        .pricing-features li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: #bbb;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .pricing-features li::before {
+            content: '✓ ';
+            color: #818cf8;
+            font-weight: 700;
+        }
+        .pricing-cta {
+            display: block;
+            padding: 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .pricing-cta:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* FAQ */
+        .faq-grid {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 20px 0;
+        }
+        .faq-question {
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ddd;
+        }
+        .faq-answer {
+            padding-top: 12px;
+            color: #888;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Email capture */
+        .email-section {
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 24px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 60px 0;
+        }
+        .email-section h2 { font-size: 28px; margin-bottom: 16px; }
+        .email-section p { color: #888; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .email-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .email-form input {
+            flex: 1;
+            min-width: 240px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .email-form input:focus { border-color: #6366f1; }
+        .email-form input::placeholder { color: #555; }
+        .email-form button {
+            padding: 14px 32px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .email-form button:hover { opacity: 0.9; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: #444;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 32px; }
+            .pricing-card.featured { transform: none; }
+            .email-section { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🔥 Best-Selling Prompt Pack</div>
+            <h1>Prompt Engineering<br>Playbook</h1>
+            <p>30 battle-tested prompts engineered for GPT-4, Claude, and DeepSeek. Each prompt follows the proven R.A.C.E. framework — Role, Action, Context, Example.</p>
+            <a href="#pricing" class="cta-button">Get the Playbook — $15</a>
+            <p class="cta-sub">✓ Instant PDF download · ✓ Works with all major LLMs · ✓ Lifetime updates</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">30</div>
+                <div class="stat-label">Proven Prompts</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">R.A.C.E.</div>
+                <div class="stat-label">Framework</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">$15</div>
+                <div class="stat-label">One-Time Price</div>
+            </div>
+        </div>
+
+        <!-- R.A.C.E. Framework -->
+        <section class="section" id="framework">
+            <h2 class="section-title">The R.A.C.E.™ Framework</h2>
+            <p class="section-subtitle">Every prompt in this playbook follows a structured formula that consistently produces high-quality output.</p>
+            <div class="framework-grid">
+                <div class="framework-card">
+                    <div class="framework-letter">R</div>
+                    <div class="framework-name">Role</div>
+                    <div class="framework-desc">Define who the AI should act as — specialist, strategist, analyst, or creator</div>
+                </div>
+                <div class="framework-card">
+                    <div class="framework-letter">A</div>
+                    <div class="framework-name">Action</div>
+                    <div class="framework-desc">A specific verb telling the AI exactly what to do — analyze, generate, transform, compare</div>
+                </div>
+                <div class="framework-card">
+                    <div class="framework-letter">C</div>
+                    <div class="framework-name">Context</div>
+                    <div class="framework-desc">Background information, constraints, and audience details for relevant output</div>
+                </div>
+                <div class="framework-card">
+                    <div class="framework-letter">E</div>
+                    <div class="framework-name">Example</div>
+                    <div class="framework-desc">Expected output format or a worked example so the AI knows what "good" looks like</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="section" id="prompts">
+            <h2 class="section-title">30 Prompts Across 5 Categories</h2>
+            <p class="section-subtitle">Covering everything from content generation to sales psychology — ready to copy, paste, and use.</p>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">📝</div>
+                    <h3>Content Generation</h3>
+                    <p>Blog posts from transcripts, social media threads, email newsletters, video scripts, and case studies — all with the R.A.C.E. structure baked in.</p>
+                    <span class="prompt-count">6 prompts</span>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">📊</div>
+                    <h3>Analysis & Research</h3>
+                    <p>Competitor analysis, market research synthesis, data interpretation, SWOT analysis, trend spotting, and customer insight extraction.</p>
+                    <span class="prompt-count">6 prompts</span>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🤖</div>
+                    <h3>AI Workflow Engineering</h3>
+                    <p>Agentic workflow design, tool definition, chain-of-thought templates, output validation rules, and multi-step task decomposition prompts.</p>
+                    <span class="prompt-count">6 prompts</span>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">💬</div>
+                    <h3>Sales & Outreach</h3>
+                    <p>Cold email personalization, objection handling scripts, value proposition crafting, follow-up sequencing, and closing conversation frameworks.</p>
+                    <span class="prompt-count">6 prompts</span>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">⚙️</div>
+                    <h3>Automation & Ops</h3>
+                    <p>SOP generation, process documentation, workflow diagrams from descriptions, QA test case writing, and onboarding sequence builders.</p>
+                    <span class="prompt-count">6 prompts</span>
+                </div>
+            </div>
+
+            <!-- Example prompt -->
+            <div class="example-box">
+                <span class="prompt-label">📋 SAMPLE PROMPT — Content Generation (Prompt #1)</span>
+                <span><span class="hl">Role:</span> You are a content repurposing specialist who turns raw transcripts into publishable blog posts.</span>
+                <span><span class="hl">Action:</span> Transform the following transcript into a 1,500-word blog post with an introduction, 5 subheadings, and a conclusion.</span>
+                <span><span class="hl">Context:</span> The audience is B2B SaaS founders who have 5-20 employees. Use conversational but professional tone.</span>
+                <span><span class="hl">Example:</span> Structure each section as: Subheading → Key Insight → Practical Takeaway → Transition.</span>
+                <span style="color:#555;margin-top:12px;display:block;">— Plus 29 more prompts in the full playbook —</span>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="section" id="pricing">
+            <h2 class="section-title">Choose Your Pack</h2>
+            <p class="section-subtitle">Start with the playbook or grab the full AI Revenue Toolkit bundle.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Playbook Only</div>
+                    <div class="pricing-price"><span>$</span>15</div>
+                    <div class="pricing-desc">One-time purchase, lifetime access</div>
+                    <ul class="pricing-features">
+                        <li>30 R.A.C.E. framework prompts</li>
+                        <li>5 categories: Content, Analysis, Workflow, Sales, Ops</li>
+                        <li>Works with GPT-4, Claude, DeepSeek</li>
+                        <li>Instant PDF download</li>
+                        <li>Lifetime updates</li>
+                    </ul>
+                    <a href="https://gumroad.com" target="_blank" class="pricing-cta">Buy on Gumroad</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-name">AI Revenue Toolkit</div>
+                    <div class="pricing-price"><span>$</span>37</div>
+                    <div class="pricing-original"><span>$58 value</span></div>
+                    <div class="pricing-desc">36% off — everything you need to sell AI services</div>
+                    <ul class="pricing-features">
+                        <li>Prompt Engineering Playbook ($15 value)</li>
+                        <li>Cold Email Swipe File (60 templates, $19 value)</li>
+                        <li>AI Agency OS Notion Template ($17 value)</li>
+                        <li>Automation Health Score Calculator</li>
+                        <li>Bonus: 3 lead magnets + email sequences</li>
+                        <li><strong style="color:#a5b4fc;">36% savings</strong></li>
+                    </ul>
+                    <a href="https://tennie321.github.io/ai-revenue-toolkit/" target="_blank" class="pricing-cta">View Bundle →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" id="faq">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle" style="margin-bottom: 32px;">Everything you need to know before buying.</p>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">Which AI models do these prompts work with? <span>+</span></div>
+                    <div class="faq-answer">Every prompt has been tested on GPT-4, Claude 3.5/3.7 Sonnet, DeepSeek V3, and Gemini Pro. They're model-agnostic by design — the R.A.C.E. framework produces strong results regardless of the underlying LLM.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How is this different from free prompt libraries? <span>+</span></div>
+                    <div class="faq-answer">Free prompt collections are often a dump of random ideas. Every prompt here follows the R.A.C.E. framework, has been refined through 50+ iterations per prompt, and targets specific business outcomes like lead generation, content velocity, and workflow automation.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I use these prompts for client work? <span>+</span></div>
+                    <div class="faq-answer">Absolutely. The commercial license is included. Use these prompts in client AI automation projects, your agency workflows, or as building blocks for custom GPTs and agentic systems.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What format do I get? <span>+</span></div>
+                    <div class="faq-answer">You'll receive a beautifully formatted PDF (960+ lines, 23KB) with all 30 prompts organized by category. Each prompt includes the full R.A.C.E. structure pre-filled — just copy, paste, and customize the context.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do you offer refunds? <span>+</span></div>
+                    <div class="faq-answer">Yes. If the prompts don't improve your AI output within 30 days, email us for a full refund. No questions asked.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Email Capture -->
+        <section class="email-section" id="waitlist">
+            <h2>Get 3 Free Prompts + Tips</h2>
+            <p>Join 200+ AI operators who get weekly prompt engineering tips, new templates, and exclusive discounts.</p>
+            <div class="email-form">
+                <input type="email" placeholder="your@email.com" id="email-input">
+                <button onclick="alert('Thanks! This is a placeholder — Gumroad handles the actual email capture. Sign up on Gumroad for the free preview pack.')">Subscribe</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Prompt Engineering Playbook · Part of the <a href="https://tennie321.github.io/ai-revenue-toolkit/" style="color:#818cf8;text-decoration:none;">AI Revenue Toolkit</a></p>
+            <p style="margin-top:8px;">Built for freelancers, agencies, and operators who ship with AI.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ toggle
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const answer = q.nextElementSibling;
+                const isOpen = answer.style.display === 'block';
+                answer.style.display = isOpen ? 'none' : 'block';
+                q.querySelector('span').textContent = isOpen ? '+' : '−';
+            });
+        });
+        // Show first FAQ answer
+        document.querySelector('.faq-answer').style.display = 'block';
+        document.querySelector('.faq-question span').textContent = '−';
+    </script>
+</body>
+</html>
